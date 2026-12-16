@@ -4,20 +4,20 @@
 <head>
 
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>SPMICS Evaluation</title>
 
-
 <link rel="stylesheet" href="style.css">
 
 
-<!-- Math Equation Support -->
+<!-- MathJax -->
 <script>
 window.MathJax = {
     tex: {
-        inlineMath: [['$', '$'], ['\\(', '\\)']]
+        displayMath: [
+            ['\\[', '\\]']
+        ]
     }
 };
 </script>
@@ -35,56 +35,44 @@ src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
 
 <div class="container">
 
-
 <div class="card">
 
 
 <div id="progress">
-
 Progress: <span id="progressText">20%</span>
-
 </div>
-
 
 
 <h2 id="questionNumber">
-
 Question 1 of 5
-
 </h2>
 
 
-
-<h3 id="question">
-
+<div id="question">
 Loading question...
-
-</h3>
-
+</div>
 
 
 <div id="answers">
-
 </div>
-
 
 
 <button id="nextBtn">
-
 Next
-
 </button>
 
 
-
 </div>
 
-
 </div>
-
 
 
 <script src="exam.js"></script>
+
+
+</body>
+
+</html>
 
 
 </body>
