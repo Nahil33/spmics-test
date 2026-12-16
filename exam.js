@@ -40,7 +40,9 @@ const questions = [
     },
 
     {
-        question: "أوجد قيمة النهاية التالية:  lim (100 - 1/x) عندما x → ∞",
+        question: "أوجد قيمة النهاية التالية:  <div class="equation">
+NEW TEST 123
+</div>,
         answers: [
             "99",
             "100",
