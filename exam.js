@@ -1,4 +1,5 @@
 const questions = [
+
     {
         question: "ما هو الهدف الرئيسي من مشروع SPMICS؟",
         answers: [
@@ -20,7 +21,7 @@ const questions = [
     },
 
     {
-        question: "كيف يمكن للنظام الذكي اكتشاف حالة اللوح؟",
+        question: "كيف يستطيع النظام الذكي اكتشاف حالة اللوح؟",
         answers: [
             "باستخدام الحساسات وتحليل البيانات",
             "عن طريق التخمين فقط",
@@ -30,26 +31,31 @@ const questions = [
     },
 
     {
-        question: "عند اكتشاف تراكم الغبار، ماذا يمكن أن يفعل النظام؟",
+        question: "عند اكتشاف تراكم الغبار، ماذا يفعل النظام؟",
         answers: [
-            "تفعيل عملية التنظيف الذكي",
-            "حذف البيانات",
-            "إطفاء المحطة نهائيًا",
-            "تجاهل المشكلة"
+            "يفعل عملية التنظيف الذكي",
+            "يحذف البيانات",
+            "يغلق المحطة نهائيًا",
+            "يتجاهل المشكلة"
         ]
     },
 
     {
-        question: "أوجد قيمة النهاية التالية:  <div class="equation">
-NEW TEST 123
-</div>,
+        question: `
+        أوجد قيمة النهاية التالية:
+
+        <div class="equation">
+            lim x → ∞ (100 - 1/x) = ?
+        </div>
+        `,
         answers: [
             "99",
-            "100",
             "∞",
-            "غير معرفة"
+            "100",
+            "50"
         ]
     }
+
 ];
 
 
@@ -63,12 +69,14 @@ const nextBtn = document.getElementById("nextBtn");
 const progressText = document.getElementById("progressText");
 
 
-function loadQuestion(){
+function loadQuestion() {
 
-    let q = questions[currentQuestion];
+    const q = questions[currentQuestion];
+
 
     questionNumber.innerHTML =
-    `Question ${currentQuestion + 1} of 5`;
+        `Question ${currentQuestion + 1} of ${questions.length}`;
+
 
     questionText.innerHTML = q.question;
 
@@ -76,52 +84,71 @@ function loadQuestion(){
     answersBox.innerHTML = "";
 
 
-    q.answers.forEach(answer => {
+    let shuffledAnswers = [...q.answers]
+        .sort(() => Math.random() - 0.5);
+
+
+
+    shuffledAnswers.forEach(answer => {
+
 
         let button = document.createElement("button");
 
-        button.innerHTML = answer;
 
         button.className = "answer";
 
-        button.onclick = function(){
+
+        button.innerHTML = answer;
+
+
+
+        button.onclick = function () {
+
 
             document.querySelectorAll(".answer")
-            .forEach(btn => btn.style.background="#2563eb");
+            .forEach(btn => {
 
-            button.style.background="#16a34a";
+                btn.style.background = "#2563eb";
+
+            });
+
+
+            button.style.background = "#16a34a";
 
         };
 
 
         answersBox.appendChild(button);
 
+
     });
 
 
+
     progressText.innerHTML =
-    `${(currentQuestion + 1)*20}%`;
+        `${(currentQuestion + 1) * 20}%`;
 
 }
 
 
-nextBtn.onclick = function(){
 
-    if(currentQuestion < questions.length-1){
+nextBtn.onclick = function () {
+
+
+    if (currentQuestion < questions.length - 1) {
 
         currentQuestion++;
 
         loadQuestion();
 
-    }
+    } else {
 
-    else{
-
-        window.location.href="result.html";
+        window.location.href = "result.html";
 
     }
 
 };
+
 
 
 loadQuestion();
