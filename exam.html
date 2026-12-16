@@ -1,81 +1,48 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>SPMICS Evaluation</title>
 
 <link rel="stylesheet" href="style.css">
-
-
-<!-- MathJax -->
-<script>
-window.MathJax = {
-    tex: {
-        displayMath: [
-            ['\\[', '\\]']
-        ]
-    }
-};
-</script>
-
-<script async 
-src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
-</script>
-
-
 </head>
-
 
 <body>
 
-
 <div class="container">
 
-<div class="card">
+    <div class="card">
+
+        <div id="progress">
+            Progress: <span id="progressText">20%</span>
+        </div>
+
+        <h2 id="questionNumber">
+            Question 1 of 5
+        </h2>
+
+        <h3 id="question">
+            Loading question...
+        </h3>
 
 
-<div id="progress">
-Progress: <span id="progressText">20%</span>
-</div>
+        <div id="answers">
+
+        </div>
 
 
-<h2 id="questionNumber">
-Question 1 of 5
-</h2>
+        <button id="nextBtn">
+            Next
+        </button>
 
-
-<div id="question">
-Loading question...
-</div>
-
-
-<div id="answers">
-</div>
-
-
-<button id="nextBtn">
-Next
-</button>
-
-
-</div>
+    </div>
 
 </div>
 
 
 <script src="exam.js"></script>
 
-
 </body>
-
-</html>
-
-
-</body>
-
-
 </html>
