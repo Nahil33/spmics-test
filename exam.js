@@ -40,7 +40,7 @@ const questions = [
     },
 
     {
-        question: "أوجد قيمة النهاية التالية:  lim (100 - 1/x) عندما x → ∞",
+        question: `أوجد قيمة النهاية التالية:<span class="eq" dir="ltr"><span class="lim">lim<small>x → ∞</small></span><span>( 100 −</span><span class="frac"><span>1</span><span>x</span></span><span>)</span></span>`,
         answers: [
             "99",
             "100",
@@ -66,12 +66,14 @@ function loadQuestion(){
     let q = questions[currentQuestion];
 
     questionNumber.innerHTML =
-    `Question ${currentQuestion + 1} of 5`;
+    `Question ${currentQuestion + 1} of ${questions.length}`;
 
     questionText.innerHTML = q.question;
 
 
     answersBox.innerHTML = "";
+    nextBtn.disabled = true;   // لا انتقال بدون إجابة
+    nextBtn.textContent = currentQuestion === questions.length - 1 ? "Finish" : "Next";
 
 
     q.answers.forEach(answer => {
@@ -85,9 +87,10 @@ function loadQuestion(){
         button.onclick = function(){
 
             document.querySelectorAll(".answer")
-            .forEach(btn => btn.style.background="#2563eb");
+            .forEach(btn => btn.classList.remove("selected"));
 
-            button.style.background="#16a34a";
+            button.classList.add("selected");
+            nextBtn.disabled = false;
 
         };
 
@@ -98,7 +101,7 @@ function loadQuestion(){
 
 
     progressText.innerHTML =
-    `${(currentQuestion + 1)*20}%`;
+    `${Math.round((currentQuestion + 1) / questions.length * 100)}%`;
 
 }
 
@@ -123,3 +126,19 @@ nextBtn.onclick = function(){
 
 
 loadQuestion();
+
+// مؤقت 5 دقائق
+const timerText = document.getElementById("timer");
+const endTime = Date.now() + 5 * 60 * 1000;
+
+const countdown = setInterval(() => {
+    const left = Math.max(0, Math.ceil((endTime - Date.now()) / 1000));
+    const m = String(Math.floor(left / 60)).padStart(2, "0");
+    const sec = String(left % 60).padStart(2, "0");
+    timerText.textContent = `${m}:${sec}`;
+
+    if (left === 0) {
+        clearInterval(countdown);
+        window.location.href = "result.html";
+    }
+}, 250);
