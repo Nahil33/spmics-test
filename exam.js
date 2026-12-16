@@ -1,125 +1,171 @@
 const questions = [
-    {
-        question: "ما هو الهدف الرئيسي من مشروع SPMICS؟",
-        answers: [
-            "مراقبة وتنظيف الألواح الشمسية بذكاء",
-            "تشغيل الألعاب الإلكترونية",
-            "تصميم الهواتف الذكية",
-            "مراقبة حركة المرور"
-        ]
-    },
 
-    {
-        question: "ما العامل الذي يؤثر بشكل كبير على كفاءة الألواح الشمسية في المناطق الصحراوية؟",
-        answers: [
-            "الغبار وتراكم الأوساخ",
-            "سرعة الإنترنت",
-            "لون اللوح",
-            "عدد المستخدمين"
-        ]
-    },
+{
+question: "ما هو الهدف الرئيسي من مشروع SPMICS؟",
+answers:[
+"مراقبة وتنظيف الألواح الشمسية بذكاء",
+"تشغيل الألعاب الإلكترونية",
+"تصميم الهواتف الذكية",
+"مراقبة حركة المرور"
+]
+},
 
-    {
-        question: "كيف يمكن للنظام الذكي اكتشاف حالة اللوح؟",
-        answers: [
-            "باستخدام الحساسات وتحليل البيانات",
-            "عن طريق التخمين فقط",
-            "بإيقاف النظام دائمًا",
-            "لا يمكن معرفة الحالة"
-        ]
-    },
+{
+question:"ما العامل الذي يؤثر بشكل كبير على كفاءة الألواح الشمسية في المناطق الصحراوية؟",
+answers:[
+"سرعة الإنترنت",
+"الغبار وتراكم الأوساخ",
+"لون اللوح",
+"عدد المستخدمين"
+]
+},
 
-    {
-        question: "عند اكتشاف تراكم الغبار، ماذا يمكن أن يفعل النظام؟",
-        answers: [
-            "تفعيل عملية التنظيف الذكي",
-            "حذف البيانات",
-            "إطفاء المحطة نهائيًا",
-            "تجاهل المشكلة"
-        ]
-    },
+{
+question:"كيف يستطيع النظام الذكي اكتشاف حالة اللوح؟",
+answers:[
+"عن طريق التخمين فقط",
+"باستخدام الحساسات وتحليل البيانات",
+"بإيقاف النظام دائمًا",
+"لا يمكن معرفة الحالة"
+]
+},
 
-    {
-        question: "أوجد قيمة النهاية التالية:  lim (100 - 1/x) عندما x → ∞",
-        answers: [
-            "99",
-            "100",
-            "∞",
-            "غير معرفة"
-        ]
-    }
+{
+question:"عند اكتشاف تراكم الغبار، ماذا يفعل النظام؟",
+answers:[
+"يحذف البيانات",
+"يفعّل عملية التنظيف الذكي",
+"يغلق المحطة نهائيًا",
+"يتجاهل المشكلة"
+]
+},
+
+{
+question:"أوجد قيمة النهاية التالية:",
+
+answers:[
+
+"∞",
+
+"100",
+
+"99",
+
+"50"
+
+],
+
+math:true
+
+}
+
 ];
 
 
-let currentQuestion = 0;
+let currentQuestion=0;
 
 
-const questionNumber = document.getElementById("questionNumber");
-const questionText = document.getElementById("question");
-const answersBox = document.getElementById("answers");
-const nextBtn = document.getElementById("nextBtn");
-const progressText = document.getElementById("progressText");
+const questionNumber=document.getElementById("questionNumber");
+const questionText=document.getElementById("question");
+const answersBox=document.getElementById("answers");
+const nextBtn=document.getElementById("nextBtn");
+const progressText=document.getElementById("progressText");
 
 
 function loadQuestion(){
 
-    let q = questions[currentQuestion];
-
-    questionNumber.innerHTML =
-    `Question ${currentQuestion + 1} of 5`;
-
-    questionText.innerHTML = q.question;
+let q=questions[currentQuestion];
 
 
-    answersBox.innerHTML = "";
+questionNumber.innerHTML=
+`Question ${currentQuestion+1} of ${questions.length}`;
 
 
-    q.answers.forEach(answer => {
+if(q.math){
 
-        let button = document.createElement("button");
+questionText.innerHTML=
+`
+\[
+\lim_{x\to\infty}
+\left(100-\frac{1}{x}\right)=?
+\]
+`;
 
-        button.innerHTML = answer;
+}
 
-        button.className = "answer";
+else{
 
-        button.onclick = function(){
-
-            document.querySelectorAll(".answer")
-            .forEach(btn => btn.style.background="#2563eb");
-
-            button.style.background="#16a34a";
-
-        };
-
-
-        answersBox.appendChild(button);
-
-    });
-
-
-    progressText.innerHTML =
-    `${(currentQuestion + 1)*20}%`;
+questionText.innerHTML=q.question;
 
 }
 
 
-nextBtn.onclick = function(){
+answersBox.innerHTML="";
 
-    if(currentQuestion < questions.length-1){
 
-        currentQuestion++;
+let shuffled=[...q.answers]
+.sort(()=>Math.random()-0.5);
 
-        loadQuestion();
 
-    }
+shuffled.forEach(answer=>{
 
-    else{
 
-        window.location.href="result.html";
+let button=document.createElement("button");
 
-    }
+button.innerHTML=answer;
+
+button.className="answer";
+
+
+button.onclick=function(){
+
+document.querySelectorAll(".answer")
+.forEach(btn=>{
+btn.style.background="#2563eb";
+});
+
+
+button.style.background="#16a34a";
+
 
 };
 
 
+answersBox.appendChild(button);
+
+
+});
+
+
+progressText.innerHTML=
+`${(currentQuestion+1)*20}%`;
+
+}
+
+
+
+nextBtn.onclick=function(){
+
+
+if(currentQuestion < questions.length-1){
+
+currentQuestion++;
+
+loadQuestion();
+
+}
+
+else{
+
+
+window.location.href="result.html";
+
+
+}
+
+
+};
+
+
+loadQuestion();
 loadQuestion();
