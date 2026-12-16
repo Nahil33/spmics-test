@@ -1,55 +1,54 @@
 const questions = [
 
-    {
-        question: "ما هو الهدف الرئيسي من مشروع SPMICS؟",
-        answers: [
-            "مراقبة وتنظيف الألواح الشمسية بذكاء",
-            "تشغيل الألعاب الإلكترونية",
-            "تصميم الهواتف الذكية",
-            "مراقبة حركة المرور"
-        ]
-    },
+{
+question:"ما هو الهدف الرئيسي من مشروع SPMICS؟",
+answers:[
+"مراقبة وتنظيف الألواح الشمسية بذكاء",
+"تشغيل الألعاب الإلكترونية",
+"تصميم الهواتف الذكية",
+"مراقبة حركة المرور"
+]
+},
 
-    {
-        question: "ما العامل الذي يؤثر بشكل كبير على كفاءة الألواح الشمسية في المناطق الصحراوية؟",
-        answers: [
-            "سرعة الإنترنت",
-            "الغبار وتراكم الأوساخ",
-            "لون اللوح",
-            "عدد المستخدمين"
-        ]
-    },
+{
+question:"ما العامل الذي يؤثر بشكل كبير على كفاءة الألواح الشمسية في المناطق الصحراوية؟",
+answers:[
+"سرعة الإنترنت",
+"الغبار وتراكم الأوساخ",
+"لون اللوح",
+"عدد المستخدمين"
+]
+},
 
-    {
-        question: "كيف يستطيع النظام الذكي اكتشاف حالة اللوح؟",
-        answers: [
-            "عن طريق التخمين فقط",
-            "باستخدام الحساسات وتحليل البيانات",
-            "بإيقاف النظام دائمًا",
-            "لا يمكن معرفة الحالة"
-        ]
-    },
+{
+question:"كيف يستطيع النظام الذكي اكتشاف حالة اللوح؟",
+answers:[
+"عن طريق التخمين فقط",
+"باستخدام الحساسات وتحليل البيانات",
+"بإيقاف النظام دائمًا",
+"لا يمكن معرفة الحالة"
+]
+},
 
-    {
-        question: "عند اكتشاف تراكم الغبار، ماذا يفعل النظام؟",
-        answers: [
-            "يحذف البيانات",
-            "يفعل عملية التنظيف الذكي",
-            "يغلق المحطة نهائيًا",
-            "يتجاهل المشكلة"
-        ]
-    },
+{
+question:"عند اكتشاف تراكم الغبار، ماذا يفعل النظام؟",
+answers:[
+"يحذف البيانات",
+"يفعل عملية التنظيف الذكي",
+"يغلق المحطة نهائيًا",
+"يتجاهل المشكلة"
+]
+},
 
-    {
-        question: "أوجد قيمة النهاية التالية:",
-        math: true,
-        answers: [
-            "∞",
-            "100",
-            "99",
-            "50"
-        ]
-    }
+{
+math:true,
+answers:[
+"50",
+"∞",
+"100",
+"99"
+]
+}
 
 ];
 
@@ -57,104 +56,111 @@ const questions = [
 let currentQuestion = 0;
 
 
-const questionNumber = document.getElementById("questionNumber");
-const questionText = document.getElementById("question");
-const answersBox = document.getElementById("answers");
-const nextBtn = document.getElementById("nextBtn");
-const progressText = document.getElementById("progressText");
+const questionNumber=document.getElementById("questionNumber");
+const questionText=document.getElementById("question");
+const answersBox=document.getElementById("answers");
+const nextBtn=document.getElementById("nextBtn");
+const progressText=document.getElementById("progressText");
 
 
-function loadQuestion() {
-
-    let q = questions[currentQuestion];
+function loadQuestion(){
 
 
-    questionNumber.innerHTML =
-        `Question ${currentQuestion + 1} of ${questions.length}`;
+let q=questions[currentQuestion];
 
 
-    if (q.math) {
-
-        questionText.innerHTML = `
-        \\[
-        \\lim_{x\\to\\infty}
-        \\left(100-\\frac{1}{x}\\right)=?
-        \\]
-        `;
-
-        if (window.MathJax) {
-            MathJax.typeset();
-        }
-
-    } else {
-
-        questionText.innerHTML = q.question;
-
-    }
+questionNumber.innerHTML =
+`Question ${currentQuestion+1} of ${questions.length}`;
 
 
-    answersBox.innerHTML = "";
 
+if(q.math){
 
-    let shuffledAnswers = [...q.answers]
-        .sort(() => Math.random() - 0.5);
+questionText.innerHTML = `
 
+<div class="equation">
 
-    shuffledAnswers.forEach(answer => {
+lim x → ∞ (100 - 1/x) = ?
 
+</div>
 
-        let button = document.createElement("button");
+`;
 
-        button.innerHTML = answer;
+}
 
-        button.className = "answer";
+else{
 
-
-        button.onclick = function () {
-
-            document.querySelectorAll(".answer")
-                .forEach(btn => {
-                    btn.style.background = "#2563eb";
-                });
-
-
-            button.style.background = "#16a34a";
-
-        };
-
-
-        answersBox.appendChild(button);
-
-
-    });
-
-
-    progressText.innerHTML =
-        `${(currentQuestion + 1) * 20}%`;
+questionText.innerHTML=q.question;
 
 }
 
 
 
-nextBtn.onclick = function () {
+answersBox.innerHTML="";
 
 
-    if (currentQuestion < questions.length - 1) {
+let shuffled=[...q.answers]
+.sort(()=>Math.random()-0.5);
 
-        currentQuestion++;
 
-        loadQuestion();
 
-    } 
-    
-    else {
+shuffled.forEach(answer=>{
 
-        window.location.href = "result.html";
 
-    }
+let btn=document.createElement("button");
+
+
+btn.className="answer";
+
+btn.innerHTML=answer;
+
+
+
+btn.onclick=function(){
+
+document.querySelectorAll(".answer")
+.forEach(b=>b.style.background="#2563eb");
+
+
+btn.style.background="#16a34a";
 
 };
 
+
+answersBox.appendChild(btn);
+
+
+});
+
+
+
+progressText.innerHTML =
+`${(currentQuestion+1)*20}%`;
+
+
+}
+
+
+
+nextBtn.onclick=function(){
+
+
+if(currentQuestion < questions.length-1){
+
+currentQuestion++;
+
+loadQuestion();
+
+}
+
+else{
+
+window.location.href="result.html";
+
+}
+
+
+};
 
 
 loadQuestion();
