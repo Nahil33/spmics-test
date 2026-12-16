@@ -1,23 +1,28 @@
 <!DOCTYPE html>
-<html lang="en">
-<script>
-window.MathJax = {
-  tex: {
-    inlineMath: [['$', '$'], ['\\(', '\\)']]
-  }
-};
-</script>
-
-<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<html lang="ar">
 
 <head>
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Final Report</title>
+<title>Final Evaluation Report</title>
 
 <link rel="stylesheet" href="style.css">
+
+
+<script>
+window.MathJax = {
+tex: {
+inlineMath: [['$', '$'], ['\\(', '\\)']]
+}
+};
+</script>
+
+<script async 
+src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+
 
 </head>
 
@@ -30,12 +35,18 @@ window.MathJax = {
 
 <div class="card">
 
-<div class="confetti">🎊 🎉 🎊</div>
+
+<div class="confetti">
+
+🎊 🎉 🎊 🎉 🎊
+
+</div>
 
 
 <h1>
-Evaluation Completed
+Evaluation Completed Successfully
 </h1>
+
 
 
 <div class="cake">
@@ -43,45 +54,138 @@ Evaluation Completed
 </div>
 
 
-<h2>
+
+<h2 class="score">
+
 100 / 100
+
 </h2>
 
 
+
+<h3>
+
+Mathematical Verification:
+
+</h3>
+
+
 <div class="math">
+
+
 \[
+\boxed{
 \lim_{x\to\infty}
 \left(100-\frac{1}{x}\right)=100
+}
 \]
+
+
 </div>
+
 
 
 <p class="message">
 
-The number 100 was not just a result...
 
-It was a wish.
+The result is not just a number...
+
+
+<br><br>
+
+
+The value <b>100</b> represents a special wish.
+
 
 <br><br>
 
-May you live 100 years full of health,
-happiness and success.
+
+أتمنى لك عمرًا طويلًا مليئًا بالصحة،
+السعادة والنجاح.
+
 
 <br><br>
+
 
 🎉 كل عام وأنت بألف خير 🎉
 
+
 <br>
 
-عقبال 100 سنة وأكثر بإذن الله ❤️
+
+🎂 عقبال 100 سنة وأكثر بإذن الله ❤️
+
 
 </p>
 
 
+
 </div>
 
 
 </div>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+
+
+<script>
+
+
+function celebration(){
+
+
+confetti({
+
+particleCount:400,
+
+spread:200,
+
+origin:{
+y:0.6
+}
+
+});
+
+
+}
+
+
+
+setTimeout(celebration,500);
+
+
+
+setInterval(()=>{
+
+
+confetti({
+
+particleCount:80,
+
+spread:120,
+
+origin:{
+x:Math.random(),
+y:0
+}
+
+});
+
+
+},2500);
+
+
+
+</script>
+
+
+
+</body>
+
+</html>
 
 
 
